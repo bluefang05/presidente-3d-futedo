@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo independiente de FUTEDO con simulador 3D de cerveza Presidente y recetario de cocina dominicana.">
+  <title>Mesa Dominicana | Presidente 3D · FUTEDO</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="bottle-liquid.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="recipe-voice.js"></script>
+  <script defer src="recipes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir al contenido</a>
+  <header class="header">
+    <a href="#principal" class="brand">Mesa Dominicana <span>FUTEDO</span></a>
+    <nav aria-label="Navegación"><a href="#simulador">Simulador</a><a href="#recetario">Recetario</a></nav>
+  </header>
+
+  <main id="principal">
+    <section id="simulador" class="hero" aria-labelledby="titulo">
+      <div class="intro">
+        <p class="eyebrow">PROTOTIPO INDEPENDIENTE · FUTEDO</p>
+        <h1 id="titulo">Presidente<br><em>en 3D</em></h1>
+        <p class="lead">Sirve una cerveza virtual y observa cómo el movimiento del líquido y la velocidad de vertido cambian la espuma en el vaso.</p>
+        <a class="jump" href="#recetario">Explorar el recetario <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="lab">
+        <div class="stage" id="stage">
+          <p class="stage-label">PRESIDENTE REGULAR <span>· 12 OZ</span></p>
+          <canvas id="scene" tabindex="0" aria-describedby="scene-help" aria-label="Modelo 3D de una botella verde de Presidente Regular y un vaso transparente"></canvas>
+          <p id="scene-help" class="scene-help">Gira la botella arrastrando o con las teclas de flecha.</p>
+          <img id="bottle-fallback" class="bottle-fallback" src="imagenes/presidente-regular.png" alt="Ilustración de la botella verde con la etiqueta Presidente" width="314" height="1080" hidden>
+          <p id="webgl-note" class="webgl-note" hidden>La visualización 3D requiere WebGL. Puedes usar los controles y observar los volúmenes de la simulación.</p>
+        </div>
+        <div class="controls">
+          <div class="actions">
+            <label for="flow">Vertido</label>
+            <select id="flow"><option value="gentle">Suave</option><option value="direct">Rápido</option></select>
+            <button id="pour" type="button" class="primary" aria-pressed="false">Servir</button>
+            <button id="shake" type="button">Agitar</button>
+            <button id="reset" type="button">Reiniciar</button>
+          </div>
+          <p class="pour-tip">Para comparar, sirve primero con el vaso inclinado en modo Suave. Reinicia y prueba Rápido con el vaso recto.</p>
+          <dl class="measures" aria-label="Mediciones de la simulación">
+            <div><dt>Botella</dt><dd id="bottle-value">355 ml</dd></div>
+            <div><dt>Vaso</dt><dd id="glass-value">0 ml</dd></div>
+            <div><dt>Espuma</dt><dd id="foam-value">0 mm</dd></div>
+          </dl>
+          <p id="status" role="status">Botella llena. Elige una velocidad y sirve.</p>
+        </div>
+      </div>
+    </section>
+    <section id="recetario" class="recipes" aria-labelledby="recetas-titulo">
+      <div class="recipe-inner">
+        <div class="recipe-heading">
+          <div><p class="eyebrow">COCINA DOMINICANA</p><h2 id="recetas-titulo">El recetario</h2></div>
+          <div class="recipe-intro">
+            <div>
+              <p>Platos para compartir y recetas que incorporan cerveza. En estas últimas encontrarás una variante sin alcohol.</p>
+              <a class="image-download" href="imagenes/presidente-regular.png" download>Descargar imagen de la botella (PNG)</a>
+            </div>
+            <img class="recipe-bottle" src="imagenes/presidente-regular.png" alt="Botella verde de Presidente Regular de 12 onzas con etiqueta crema" width="314" height="1080" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="recipe-tools">
+          <label for="recipe-search">Buscar recetas</label>
+          <input type="search" id="recipe-search" placeholder="Nombre o ingrediente">
+          <div class="filters" aria-label="Filtrar recetas">
+            <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" data-filter="beer" aria-pressed="false">Con cerveza</button>
+            <button type="button" data-filter="table" aria-pressed="false">Para compartir</button>
+          </div>
+        </div>
+        <p id="recipe-count" role="status"></p>
+        <div id="recipe-list" class="recipe-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Propuesta independiente de FUTEDO. Proyecto sin afiliación ni patrocinio de Cerveza Presidente o Cervecería Nacional Dominicana. Simulación ilustrativa para público adulto.</p><a href="https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-jumbo-regular" target="_blank" rel="noopener">Referencia oficial del envase</a></footer>
+  <dialog id="recipe-detail" aria-labelledby="recipe-title">
+    <div class="detail"><button type="button" id="close-recipe" class="close" aria-label="Cerrar receta">×</button><div id="recipe-content"></div></div>
+  </dialog>
+</body>
+</html>
